@@ -1,88 +1,195 @@
-body { 
-    font-family: system-ui, sans-serif; 
-    margin: 0; 
-    padding: 20px; 
+@import url('https://googleapis.com');
+
+:root {
+    --bg: #0c0907;
+    --surface: #14100c;
+    --amber: #ff9e44;
+    --amber-dim: #7a4b1e;
+    --amber-glow: rgba(255, 158, 68, 0.25);
+    --red: #ff5252;
 }
 
-.header { 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    padding-bottom: 20px; 
-    border-bottom: 1px solid #ddd; 
+* {
+    box-sizing: border-box;
+    border-radius: 0 !important;
 }
 
-dialog { 
-    border: none; 
-    border-radius: 10px; 
-    padding: 20px; width: 300px; 
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2); 
+body {
+    font-family: 'JetBrains Mono', monospace;
+    background-color: var(--bg);
+    color: var(--amber);
+    margin: 0;
+    padding: 24px;
+    line-height: 1.5;
+    text-shadow: 0 0 4px var(--amber-glow);
 }
 
-dialog::backdrop { 
-    background: rgba(0, 0, 0, 0.5); 
+/* Шапка с мигающим курсором */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--amber);
+    margin-bottom: 24px;
 }
 
-.modal-header { 
-    display: flex; 
-    justify-content: space-between; 
-    margin-bottom: 15px; 
+.logo::before {
+    content: "> ";
+}
+
+.logo::after {
+    content: "█";
+    margin-left: 6px;
+    animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+    to { visibility: hidden; }
+}
+
+/* Кнопки и ссылки */
+button, .header a {
+    font-family: inherit;
+    font-size: 14px;
+    background: transparent;
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    padding: 6px 14px;
+    cursor: pointer;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background 0.15s, color 0.15s;
+}
+
+button:hover, .header a:hover {
+    background: var(--amber);
+    color: var(--bg);
+    text-shadow: none;
+}
+
+/* Поля ввода и фикс белого автозаполнения браузера */
+input, textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    background-color: var(--surface);
+    color: var(--amber);
+    border: 1px solid var(--amber-dim);
+    padding: 10px;
+    outline: none;
+    caret-color: var(--amber);
+}
+
+input:focus, textarea:focus {
+    border-color: var(--amber);
+    box-shadow: 0 0 8px var(--amber-glow);
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--amber-dim);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--amber);
+    -webkit-box-shadow: 0 0 0px 1000px var(--surface) inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Модальное окно */
+dialog {
+    background: var(--bg);
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    padding: 20px;
+    width: 340px;
+    box-shadow: 0 0 20px var(--amber-glow);
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--amber-dim);
 }
 
 .field {
-    margin-bottom: 12px; 
+    margin-bottom: 14px;
 }
 
-input { 
-    width: 100%; 
-    padding: 8px; 
-    box-sizing: border-box; 
+/* Уведомления и ошибки */
+.error {
+    color: var(--red);
+    font-size: 12px;
+    margin-top: 4px;
+    text-shadow: 0 0 4px rgba(255, 82, 82, 0.3);
 }
 
-.error { 
-    color: #d32f2f; 
-    font-size: 13px; 
-    margin-top: 4px; 
+.success-banner, .error-banner {
+    padding: 12px 16px;
+    border: 1px solid var(--amber);
+    margin: 16px 0;
+    font-size: 14px;
 }
 
+.error-banner {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+/* Заметки */
 .notes-container {
-    max-width: 600px;
-    margin: 20px auto;
+    max-width: 680px;
+    margin: 0 auto;
 }
 
 .add-note-form textarea {
-    width: 100%;
-    padding: 10px;
-    box-sizing: border-box;
-    font-family: inherit;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     resize: vertical;
 }
 
 .note-card {
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 12px 16px;
-    margin-top: 12px;
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    background: var(--surface);
+    border: 1px solid var(--amber-dim);
+    padding: 14px 16px;
+    margin-top: 14px;
+    transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s;
+}
+
+.note-card:hover {
+    border-color: var(--amber);
 }
 
 .note-card.removing {
     opacity: 0;
-    transform: scale(0.96);
+    transform: translateX(12px);
 }
 
 .note-meta {
     display: flex;
     justify-content: space-between;
     font-size: 12px;
-    color: #888;
-    margin-bottom: 6px;
+    color: var(--amber-dim);
+    border-bottom: 1px dashed var(--amber-dim);
+    padding-bottom: 6px;
+    margin-bottom: 10px;
 }
 
 .delete-link {
-    color: #d32f2f;
+    color: var(--red);
     text-decoration: none;
+}
+
+.delete-link:hover {
+    text-decoration: underline;
 }
 
 .note-text {
