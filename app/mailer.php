@@ -2,7 +2,7 @@
 
 function sendVerificationEmail(string $email, string $token): bool
 {
-    $verifyLink = 'http://' . $_SERVER['HTTP_HOST'] . '/Notes/index.php?verify_token=' . urlencode($token);
+    $verifyLink = 'http://' . $_SERVER['HTTP_HOST'] . '/PHP/Notes/index.php?verify_token=' . urlencode($token);
 
     $subject = 'Подтверждение регистрации';
     $message = "Здравствуйте!\n\nДля активации аккаунта перейдите по ссылке:\n" . $verifyLink;

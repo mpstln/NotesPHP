@@ -22,7 +22,7 @@ if (!empty($_GET['verify_token'])) {
         $_SESSION['flash_error'] = 'Недействительная или устаревшая ссылка подтверждения.';
     }
     
-    header("Location: /Notes/");
+    header("Location: /PHP/Notes/");
     exit();
 }
 
@@ -40,7 +40,7 @@ if (!empty($_SESSION['flash_error'])) {
 if (isset($_GET['logout'])) {
     session_unset();
     session_destroy();
-    header("Location: /Notes/");
+    header("Location: /PHP/Notes/");
     exit();
 }
 
@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 if (password_verify($password, $user['password_hash']) && $user['is_verified'] == 1) {
                     $_SESSION['user_id'] = $user['id'];
                     $_SESSION['email'] = $user['email'];
-                    header("Location: /Notes/");
+                    header("Location: /PHP/Notes/");
                     exit();
                 } 
                 if ($user['is_verified'] == 0) {

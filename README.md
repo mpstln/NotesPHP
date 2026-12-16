@@ -6,7 +6,7 @@
 
 | Авторизация и регистрация | Работа с заметками |
 | :---: | :---: |
-| ![Окно входа](https://i.postimg.cc/KYBcwQ1j/image.png) | ![Список заметок](https://i.postimg.cc/KYBcwQ14/image-copy.png) |
+| ![Окно входа](https://i.postimg.cc/FzZwLk7X/image.png) | ![Список заметок](https://i.postimg.cc/KYBcwQ14/image-copy.png) |
 
 ## Схема базы данных
 

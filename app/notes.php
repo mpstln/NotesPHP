@@ -13,7 +13,7 @@ if (!empty($_SESSION['user_id'])) {
             $stmt->bind_param("is", $userId, $content);
             $stmt->execute();
         }
-        header("Location: /Notes/");
+        header("Location: /PHP/Notes/");
         exit();
     }
 
@@ -23,7 +23,7 @@ if (!empty($_SESSION['user_id'])) {
         $stmt = $conn->prepare("DELETE FROM notes WHERE id = ? AND user_id = ?");
         $stmt->bind_param("ii", $noteId, $userId);
         $stmt->execute();
-        header("Location: /Notes/");
+        header("Location: /PHP/Notes/");
         exit();
     }
 
