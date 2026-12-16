@@ -36,5 +36,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modal.dataset.activeTab) {
         switchTab(modal.dataset.activeTab);
         modal.showModal();
-    }
+    };
+
+    // Анимация удаления заметки
+    document.querySelectorAll('.delete-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const card = link.closest('.note-card');
+            card.classList.add('removing');
+            setTimeout(() => {
+                window.location.href = link.href;
+            }, 250);
+        });
+    });
 });

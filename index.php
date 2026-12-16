@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/app/auth.php';
+require_once __DIR__ . '/app/notes.php';
 require_once __DIR__ . '/views/header.php';
 ?>
 
@@ -15,7 +16,7 @@ require_once __DIR__ . '/views/header.php';
     <?php if (empty($_SESSION['user_id'])): ?>
         <p>Войдите или зарегистрируйтесь, чтобы управлять заметками.</p>
     <?php else: ?>
-        <p>Вы успешно вошли в систему!</p>
+        <?php require_once __DIR__ . '/views/notes.php'; ?>
     <?php endif; ?>
 </main>
 
