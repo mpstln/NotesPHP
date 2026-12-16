@@ -1,7 +1,40 @@
 <?php
 require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/mailer.php';
 
 $errors = [];
+
+// Валидация почты
+if (!empty($_GET['verify_token'])) {
+    $token = $_GET['verify_token'];
+    $stmt = $conn->prepare("SELECT id, email FROM users WHERE verification_token = ? AND is_verified = 0");
+    $stmt->bind_param("s", $token);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($user = $result->fetch_assoc()) {
+        $update = $conn->prepare("UPDATE users SET is_verified = 1, verification_token = NULL WHERE id = ?");
+        $update->bind_param("i", $user['id']);
+        $update->execute();
+
+        $_SESSION['flash_success'] = 'Email успешно подтверждён! Теперь вы можете войти.';
+    } else {
+        $_SESSION['flash_error'] = 'Недействительная или устаревшая ссылка подтверждения.';
+    }
+    
+    header("Location: /Notes/");
+    exit();
+}
+
+// Забираем одноразовые уведомления из сессии
+if (!empty($_SESSION['flash_success'])) {
+    $successMessage = $_SESSION['flash_success'];
+    unset($_SESSION['flash_success']);
+}
+if (!empty($_SESSION['flash_error'])) {
+    $errors['verify'] = $_SESSION['flash_error'];
+    unset($_SESSION['flash_error']);
+}
 
 // Выход из аккаунта
 if (isset($_GET['logout'])) {
@@ -43,11 +76,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
             if ($result->num_rows > 0){
                 $user = $result->fetch_assoc();
-                if (password_verify($password, $user['password_hash'])){
+                if (password_verify($password, $user['password_hash']) && $user['is_verified'] == 1) {
                     $_SESSION['user_id'] = $user['id'];
                     $_SESSION['email'] = $user['email'];
                     header("Location: /Notes/");
                     exit();
+                } 
+                if ($user['is_verified'] == 0) {
+                    $errors['login_password'] = 'Ваш аккаунт не подтвержден. Пожалуйста, проверьте вашу почту.';
                 } else {
                 $errors['login_password'] = 'Неверный email или пароль';
                 }
@@ -81,17 +117,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
 
         $password = password_hash($password, PASSWORD_DEFAULT);
+        $token = bin2hex(random_bytes(32));
 
         // Регистрация пользователя
         if (empty($errors)){
-            $stmt = $conn->prepare("INSERT INTO users (email, password_hash) VALUES (?, ?)");
-            $stmt->bind_param("ss", $email, $password);
+            $stmt = $conn->prepare("INSERT INTO users (email, password_hash, verification_token) VALUES (?, ?, ?)");
+            $stmt->bind_param("sss", $email, $password, $token);
             try {
                 $stmt->execute();
-                $_SESSION['user_id'] = $conn->insert_id;
-                $_SESSION['email'] = $email;
-                header("Location: /Notes/");
-                exit();
+                if (sendVerificationEmail($email, $token)) {
+                    $successMessage = 'Письмо со ссылкой для подтверждения отправлено на ' . htmlspecialchars($email);
+                } else {
+                    $errors['reg_email'] = 'Аккаунт создан, но не удалось отправить письмо. Проверьте настройки sendmail.';
+                }
             } catch (Exception $e) {
                 if ($e->getCode() === 1062) {
                         $errors['reg_email'] = 'Этот email уже зарегистрирован';

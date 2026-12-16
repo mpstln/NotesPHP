@@ -16,7 +16,7 @@ if (isset($errors['login_email']) || isset($errors['login_password'])) {
     </div>
 
     <!-- Форма входа -->
-    <form method="POST" data-tab-content="login">
+    <form method="POST" action="index.php" data-tab-content="login">
         <input type="hidden" name="action" value="login">
         
         <div class="field">
@@ -37,7 +37,7 @@ if (isset($errors['login_email']) || isset($errors['login_password'])) {
     </form>
 
     <!-- Форма регистрации -->
-    <form method="POST" data-tab-content="register" hidden>
+    <form method="POST" action="index.php" data-tab-content="register" hidden>
         <input type="hidden" name="action" value="register">
         
         <div class="field">
